@@ -1,0 +1,41 @@
+## Development
+
+## Test
+
+## Production
+
+| :warning: Important |
+|:----|
+| This workflow requires that that there be a fully successful Test deployment for the code you are trying to deploy. If there wasn't you will end up deploying the last version that was successful. |
+
+### Update the version
+- Check out your release branch and `cd` into it
+- Run `nvm use`
+- Run the command `npm version --no-git-tag-version X.X.X` where `X.X.X` is your version number
+- Review the changes and then commit to the release branch with comment `Releasing PCP vX.X.X` and push to origin
+
+### Create the release
+- Go to the [code page](https://github.com/NCIOCPL/gatsby-pcp) and verify you see your latest commit in the release branch
+- Go to the [releases page](https://github.com/NCIOCPL/gatsby-pcp/releases)
+- Click the "[Draft a new release](https://github.com/NCIOCPL/gatsby-pcp/releases/new)" button
+- Under "Choose a Tag", type in the version number you are releasing in the syntax `vX.X.X`. For example `v1.3.0`. Then hit enter or click the "Create new tag on publish" option.
+- For the target choose your release branch, which should match your tag version number.
+- For the release title, type in the version in the same syntax
+- For the release notes, click the "Generate release notes" button and then clean up as desired
+- Make sure this is _not_ set is a pre-release and is set as the latest release
+- Click "Publish release"
+
+### Monitor the deployment
+- Go to the "[Actions](https://github.com/NCIOCPL/gatsby-pcp/actions/workflows/prod.yml)" tab and look for the "Deploy to Production" workflow that is running
+- Monitor that the workflow completes successfully
+- If just the Backstop tests fail, download and inspect the failure report. Sometimes a test fails because an image doesn't load quickly enough. In that case you can re-run just the failed tests
+
+### ⏳ Wait ⏳
+- Uploads to Akamai NetStorage can take [60-120 minutes](https://techdocs.akamai.com/netstorage/docs/activation-times) to fully propagate
+- That's despite the fact that the deployment workflow triggers a cache clear
+- Trying to test the deployment before then is just going to result in people telling you it doesn't work
+- After the action completes, wait about 15 minutes and then check
+- If you still don't see it:
+    - Clear your browser cache
+    - Go to Akamai and do a manual fast purge on the PCP CP codes
+    - Also try going directly to the URL of a new page as this seems to sometimes force it to update
