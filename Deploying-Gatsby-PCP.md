@@ -44,24 +44,24 @@
 
 Run the following commands to update the develop branch:
 
-````shell
+```console
 git checkout release/vX.X.X
 git pull
 git checkout develop
 git pull
 git merge --no-ff release/vX.X.X -m "Merging release vX.X.X to develop"
 git push origin develop
-````
+```
 
 ### Update Main
 
 Run the following commands to update the main branch:
 
-````shell
+```shell
 git checkout release/vX.X.X
 git pull
 git checkout main
 git pull
 git merge --no-ff release/vX.X.X -m "Merging release vX.X.X to main"
 git push origin main
-````
+```
