@@ -44,7 +44,7 @@
 
 Run the following commands to update the develop branch:
 
-````
+````shell
 git checkout release/vX.X.X
 git pull
 git checkout develop
@@ -57,7 +57,7 @@ git push origin develop
 
 Run the following commands to update the main branch:
 
-````
+````shell
 git checkout release/vX.X.X
 git pull
 git checkout main
