@@ -1,6 +1,24 @@
 ## Development
 
+Development builds happen automatically using the [Build and Deploy to Develop](https://github.com/NCIOCPL/gatsby-pcp/actions/workflows/dev.yml) workflow. Opening or updating a pull request will fire off the workflow, which will:
+
+- Build the site
+- Run the tests
+- Deploy the site to the development server in a folder named for the PR (e.g. `pr-123`)
+
+If the PR is marked as ready for review (non-draft) then it will also:
+
+- Run the backstop visual regression tests
+- Upload any failures to the server with a link in the PR to view the results
+
 ## Test
+
+Test builds should be created from the release branches once all the expected commits for a particular deployment are in the develop branch. 
+
+- Create a `release/vX.X.X` branch (where `X.X.X` is your version number)
+- Go to the [Build and Deploy to Test](https://github.com/NCIOCPL/gatsby-pcp/actions/workflows/test.yml) workflow and manually run it, choosing the release branch as the source
+- Make sure the release completes successfully 
+- If just the Backstop tests fail, download and inspect the failure report. Sometimes a test fails because an image doesn't load quickly enough. In that case you can re-run just the failed tests
 
 ## Production
 
@@ -44,7 +62,7 @@
 
 Run the following commands to update the develop branch:
 
-```console
+```shell
 git checkout release/vX.X.X
 git pull
 git checkout develop
