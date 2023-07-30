@@ -39,3 +39,29 @@
     - Clear your browser cache
     - Go to Akamai and do a manual fast purge on the PCP CP codes
     - Also try going directly to the URL of a new page as this seems to sometimes force it to update
+
+### Update Develop
+
+Run the following commands to update the develop branch:
+
+````
+git checkout release/vX.X.X
+git pull
+git checkout develop
+git pull
+git merge --no-ff release/vX.X.X -m "Merging release vX.X.X to develop"
+git push origin develop
+````
+
+### Update Main
+
+Run the following commands to update the main branch:
+
+````
+git checkout release/vX.X.X
+git pull
+git checkout main
+git pull
+git merge --no-ff release/vX.X.X -m "Merging release vX.X.X to main"
+git push origin main
+````
