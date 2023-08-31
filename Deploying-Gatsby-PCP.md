@@ -11,11 +11,23 @@ If the PR is marked as ready for review (non-draft) then it will also:
 - Run the backstop visual regression tests
 - Upload any failures to the server with a link in the PR to view the results
 
+If work is completed but backstop tests are failing, you may need to:
+
+- Have QA verify that the site on the PR is working
+- Run the [backstop generation workflow](https://github.com/NCIOCPL/gatsby-pcp/actions/workflows/generate-backstop.yml) against the branch
+- Have the developer squash the commit it adds into their own and re-push
+
+That should resolve the problems and allow you to merge the PR into `develop`.
+
 ## Test
 
 Test builds should be created from the release branches once all the expected commits for a particular deployment are in the develop branch. 
 
 - Create a `release/vX.X.X` branch (where `X.X.X` is your version number)
+- Check out your release branch and `cd` into it
+- Run `nvm use`
+- Run the command `npm version --no-git-tag-version X.X.X` where `X.X.X` is your version number
+- Review the changes and then commit to the release branch with comment `Releasing PCP vX.X.X` and push to origin
 - Go to the [Build and Deploy to Test](https://github.com/NCIOCPL/gatsby-pcp/actions/workflows/test.yml) workflow and manually run it, choosing the release branch as the source
 - Make sure the release completes successfully 
 - If just the Backstop tests fail, download and inspect the failure report. Sometimes a test fails because an image doesn't load quickly enough. In that case you can re-run just the failed tests
@@ -24,13 +36,7 @@ Test builds should be created from the release branches once all the expected co
 
 | :warning: Important |
 |:----|
-| This workflow requires that that there be a fully successful Test deployment for the code you are trying to deploy. If there wasn't you will end up deploying the last version that was successful. |
-
-### Update the version
-- Check out your release branch and `cd` into it
-- Run `nvm use`
-- Run the command `npm version --no-git-tag-version X.X.X` where `X.X.X` is your version number
-- Review the changes and then commit to the release branch with comment `Releasing PCP vX.X.X` and push to origin
+| This workflow _requires_ that that there be a fully successful Test deployment for the code you are trying to deploy. If there wasn't you will end up deploying the last version that was successful. |
 
 ### Create the release
 - Go to the [code page](https://github.com/NCIOCPL/gatsby-pcp) and verify you see your latest commit in the release branch
@@ -49,10 +55,9 @@ Test builds should be created from the release branches once all the expected co
 - If just the Backstop tests fail, download and inspect the failure report. Sometimes a test fails because an image doesn't load quickly enough. In that case you can re-run just the failed tests
 
 ### ⏳ Wait ⏳
-- Uploads to Akamai NetStorage can take [60-120 minutes](https://techdocs.akamai.com/netstorage/docs/activation-times) to fully propagate
-- That's despite the fact that the deployment workflow triggers a cache clear
-- Trying to test the deployment before then is just going to result in people telling you it doesn't work
-- After the action completes, wait about 15 minutes and then check
+
+- After the action completes, wait a few seconds and then check
+- If it's not there, give it about 10 minutes and check again
 - If you still don't see it:
     - Clear your browser cache
     - Go to Akamai and do a manual fast purge on the PCP CP codes
